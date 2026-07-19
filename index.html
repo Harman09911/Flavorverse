@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/src/assets/logo.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    
+    <!-- Primary SEO Metadata -->
+    <title>FlavorVerse | Premium Recipe Discoveries & Culinary Planner</title>
+    <meta name="description" content="Discover gourmet recipes, plan meals, save favorites, explore categories, and master flavorful cooking with FlavorVerse. Production-ready recipe platform." />
+    <meta name="keywords" content="recipes, cooking, gourmet, food, search meals, culinary planner, recipe explorer" />
+    <meta name="author" content="FlavorVerse Team" />
+    
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="FlavorVerse | Premium Recipe Discoveries" />
+    <meta property="og:description" content="Discover, filter, and plan chef-grade meals with dynamic category search and local-saved offline favorites." />
+    <meta property="og:image" content="https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&q=80&w=1200" />
+
+    <!-- Twitter -->
+    <meta property="twitter:card" content="summary_large_image" />
+    <meta property="twitter:title" content="FlavorVerse | Premium Recipe Discoveries" />
+    <meta property="twitter:description" content="Discover and customize gourmet recipes with our interactive ingredients checklist and cooking timer." />
+  </head>
+  <body>
+    <!-- Sticky Header & Navigation Mount Point -->
+    <div id="navbar-mount"></div>
+
+    <!-- MAIN VIEWS -->
+    
+    <!-- 1. HOME VIEW -->
+    <div id="view-home" class="view-container active">
+      <!-- Hero Discovery Panel -->
+      <div id="hero-mount"></div>
+
+      <!-- Trending Section (Dynamic Carousel) -->
+      <section class="section section-bg reveal-hidden" id="trending-section">
+        <div class="container">
+          <div class="section-header">
+            <span class="section-subtitle">What's Cooking</span>
+            <h2 class="section-title">Trending Recipes</h2>
+          </div>
+          <div id="trending-carousel-mount"></div>
+        </div>
+      </section>
+
+      <!-- Featured Recipe Section -->
+      <section class="section reveal-hidden" id="featured-section">
+        <div class="container">
+          <div class="section-header">
+            <span class="section-subtitle">Today's Pick</span>
+            <h2 class="section-title">Featured Recipe</h2>
+          </div>
+          <div id="featured-recipe-mount"></div>
+        </div>
+      </section>
+
+      <!-- Popular Categories Grid Section -->
+      <section class="section section-bg reveal-hidden" id="categories-section">
+        <div class="container">
+          <div class="section-header">
+            <span class="section-subtitle">Explore Cuisines</span>
+            <h2 class="section-title">Popular Categories</h2>
+          </div>
+          <div class="categories-grid" id="categories-grid-mount">
+            <!-- Render category cards here -->
+          </div>
+        </div>
+      </section>
+
+      <!-- Recipe Explorer (Search Results & Advanced Filters) -->
+      <section class="section reveal-hidden" id="explorer-section">
+        <div class="container">
+          <div class="section-header" id="explorer-header">
+            <span class="section-subtitle">Curated Collection</span>
+            <h2 class="section-title">Explore Recipes</h2>
+          </div>
+          
+          <!-- Filters Chips (Category & Sort) -->
+          <div id="filters-mount"></div>
+
+          <!-- Active Search Status (Query/Filter breadcrumbs) -->
+          <div id="explorer-status" style="margin-bottom: 2rem; font-size: 0.95rem; color: var(--color-text-secondary); display: none; align-items: center; justify-content: space-between;">
+            <span id="status-text">Showing search results...</span>
+            <button class="clear-history-btn" id="status-reset-btn" style="text-decoration: underline; font-weight: 500; font-size: 0.9rem;">Reset All</button>
+          </div>
+          
+          <!-- Recipes Cards Grid -->
+          <div class="recipe-grid" id="explorer-grid-mount">
+            <!-- Skeletons render here on loading, followed by dynamic cards -->
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- 2. CATEGORIES VIEW -->
+    <div id="view-categories" class="view-container">
+      <section class="section" style="padding-top: calc(var(--header-height) + 3rem);">
+        <div class="container">
+          <div class="section-header">
+            <span class="section-subtitle">Gastronomy Map</span>
+            <h2 class="section-title">All Recipe Categories</h2>
+            <p style="color: var(--color-text-secondary); margin-top: 0.75rem;">Browse gourmet guides filtered by traditional food categories.</p>
+          </div>
+          
+          <!-- Full Grid of Categories -->
+          <div class="categories-grid" id="all-categories-grid-mount"></div>
+        </div>
+      </section>
+    </div>
+
+    <!-- 3. FAVORITES VIEW -->
+    <div id="view-favorites" class="view-container">
+      <section class="section" style="padding-top: calc(var(--header-height) + 3rem);">
+        <div class="container">
+          <div class="section-header">
+            <span class="section-subtitle">Your Saved Plates</span>
+            <h2 class="section-title">My Favorite Recipes</h2>
+            <p style="color: var(--color-text-secondary); margin-top: 0.75rem;">Quick offline access to your curated custom cookbooks.</p>
+          </div>
+          
+          <div class="recipe-grid" id="favorites-grid-mount">
+            <!-- Saved recipes or Empty State if none -->
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- 4. ABOUT VIEW -->
+    <div id="view-about" class="view-container">
+      <section class="section" style="padding-top: calc(var(--header-height) + 3rem);">
+        <div class="container" style="max-width: 800px;">
+          <div class="section-header">
+            <span class="section-subtitle">Our Story</span>
+            <h2 class="section-title">About FlavorVerse</h2>
+          </div>
+          
+          <div class="about-card glass-panel" style="padding: 3rem; border-radius: var(--radius-xl); box-shadow: var(--shadow-xl); border: 1px solid rgba(15, 118, 110, 0.05); background: white;">
+            <p style="font-size: 1.1rem; line-height: 1.8; color: var(--color-text-primary); margin-bottom: 1.5rem;">
+              Welcome to <strong>FlavorVerse</strong>, a premium recipe platform designed for home cooks, gourmet culinary architects, and culinary beginners alike. We believe that cooking is not just about instructions—it is an art form, an organic sensory experience, and a pathway to healthy living.
+            </p>
+            <p style="font-size: 1.05rem; line-height: 1.8; color: var(--color-text-secondary); margin-bottom: 2rem;">
+              FlavorVerse links directly with TheMealDB API to serve you an endless universe of culinary dishes. Each recipe is equipped with interactive cooking checklists, difficulty scales, deterministic nutritional logs, print templates, and video guides to ensure you prepare every dish with absolute confidence.
+            </p>
+            
+            <div class="about-stats-grid" style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; border-top: 1px solid rgba(0,0,0,0.05); padding-top: 2rem; text-align: center;">
+              <div>
+                <span style="font-size: 2rem; font-weight: 800; color: var(--color-primary); display: block; font-family: 'Outfit', sans-serif;">500+</span>
+                <span style="font-size: 0.85rem; color: var(--color-text-secondary); font-weight: 500;">Gourmet Recipes</span>
+              </div>
+              <div>
+                <span style="font-size: 2rem; font-weight: 800; color: var(--color-primary); display: block; font-family: 'Outfit', sans-serif;">28+</span>
+                <span style="font-size: 0.85rem; color: var(--color-text-secondary); font-weight: 500;">Global Cuisines</span>
+              </div>
+              <div>
+                <span style="font-size: 2rem; font-weight: 800; color: var(--color-primary); display: block; font-family: 'Outfit', sans-serif;">100%</span>
+                <span style="font-size: 0.85rem; color: var(--color-text-secondary); font-weight: 500;">Client-Side Speed</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- GLOBAL BOTTOM FOOTER -->
+    <footer style="background: var(--color-text-primary); color: white; padding: 3rem 0; font-family: 'Inter', sans-serif; font-size: 0.9rem; margin-top: 5rem; border-top: 1px solid rgba(255,255,255,0.05);">
+      <div class="container" style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1.5rem;">
+        <div>
+          <span style="font-family: 'Outfit', sans-serif; font-size: 1.25rem; font-weight: 700; color: var(--color-secondary); display: block; margin-bottom: 0.5rem;">FlavorVerse</span>
+          <p style="color: var(--color-text-light); max-width: 320px;">Premium quality SaaS-grade culinary discovery platform built for culinary masterworks.</p>
+        </div>
+        <div style="display: flex; gap: 2rem; color: var(--color-text-light);">
+          <a href="#home" style="text-decoration: none; transition: color var(--transition-fast);" onmouseover="this.style.color='#14B8A6'" onmouseout="this.style.color='inherit'">Home</a>
+          <a href="#categories" style="text-decoration: none; transition: color var(--transition-fast);" onmouseover="this.style.color='#14B8A6'" onmouseout="this.style.color='inherit'">Categories</a>
+          <a href="#favorites" style="text-decoration: none; transition: color var(--transition-fast);" onmouseover="this.style.color='#14B8A6'" onmouseout="this.style.color='inherit'">Favorites</a>
+          <a href="#about" style="text-decoration: none; transition: color var(--transition-fast);" onmouseover="this.style.color='#14B8A6'" onmouseout="this.style.color='inherit'">About Us</a>
+        </div>
+      </div>
+      <div class="container" style="border-top: 1px solid rgba(255,255,255,0.08); margin-top: 2rem; padding-top: 1.5rem; text-align: center; color: var(--color-text-light); font-size: 0.8rem;">
+        &copy; 2026 FlavorVerse. All rights reserved. Crafted for culinary excellency.
+      </div>
+    </footer>
+
+    <!-- RECIPE DETAILS MODAL BACKDROP & WRAPPER -->
+    <div class="modal-backdrop" id="recipe-modal-backdrop">
+      <div class="modal-container" id="recipe-modal-container">
+        <!-- Render modal content here dynamically -->
+      </div>
+    </div>
+
+    <!-- TOAST NOTIFICATION STACK -->
+    <div class="toast-container" id="toast-container" aria-live="polite" aria-atomic="true"></div>
+
+    <!-- MAIN APP SCRIPT -->
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
